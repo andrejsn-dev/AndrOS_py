@@ -9,7 +9,27 @@ def project_root() -> Path:
 
 
 def profile_path() -> Path:
-  return project_root() / "profile.toml"
+  return project_root() / "customization" / "profile.toml"
+
+
+def customization_dir() -> Path:
+  return project_root() / "customization"
+
+
+def features_dir() -> Path:
+  return customization_dir() / "features"
+
+
+def packages_dir() -> Path:
+  return customization_dir() / "packages"
+
+
+def menus_dir() -> Path:
+  return customization_dir() / "menus"
+
+
+def project_docs_dir() -> Path:
+  return project_root() / "project" / "docs"
 
 
 def config_dir() -> Path:
@@ -22,4 +42,3 @@ def state_dir() -> Path:
 
 def cache_dir() -> Path:
   return Path.home() / ".cache" / "omarchy"
-

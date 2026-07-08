@@ -125,12 +125,12 @@ Intern sollten diese Namen aber nur Wrapper sein.
 Ein Fork sollte hauptsaechlich diese Dateien aendern muessen:
 
 ```text
-profile.toml
-features/*.toml
-packages/*.toml
-menus/*.toml
-themes/*
-config/*
+customization/profile.toml
+customization/features/*.toml
+customization/packages/*.toml
+customization/menus/*.toml
+customization/themes/*
+customization/config/*
 ```
 
 Wer zum Beispiel keine Webapps will, deaktiviert ein Feature:
@@ -153,93 +153,100 @@ bereinigen.
 .
 ├── pyproject.toml
 ├── README.md
-├── profile.toml
-├── bin/
-│   ├── omarchy
-│   └── compat/
-│       ├── omarchy-theme-set
-│       ├── omarchy-capture-screenshot
-│       └── ...
-├── src/
-│   └── omarchy/
-│       ├── __init__.py
-│       ├── app.py
-│       ├── cli/
-│       │   ├── main.py
-│       │   ├── commands.py
-│       │   ├── help.py
-│       │   └── compat.py
-│       ├── core/
-│       │   ├── paths.py
-│       │   ├── process.py
-│       │   ├── files.py
-│       │   ├── state.py
-│       │   ├── config.py
-│       │   └── errors.py
-│       ├── features/
-│       │   ├── loader.py
-│       │   ├── model.py
-│       │   ├── installer.py
-│       │   └── registry.py
-│       ├── system/
-│       │   ├── pacman.py
-│       │   ├── aur.py
-│       │   ├── systemd.py
-│       │   ├── hyprland.py
-│       │   ├── notifications.py
-│       │   └── desktop.py
-│       ├── domains/
-│       │   ├── theme.py
-│       │   ├── refresh.py
-│       │   ├── menu.py
-│       │   ├── launch.py
-│       │   ├── update.py
-│       │   ├── capture.py
-│       │   └── toggles.py
-│       └── ui/
-│           ├── picker.py
-│           └── terminal.py
-├── features/
-│   ├── core.toml
-│   ├── hyprland.toml
-│   ├── waybar.toml
-│   ├── theme.toml
-│   ├── screenshots.toml
-│   ├── webapps.toml
-│   └── development.toml
-├── packages/
-│   ├── base.toml
-│   ├── desktop.toml
-│   ├── development.toml
-│   └── optional.toml
-├── menus/
-│   ├── main.toml
-│   ├── capture.toml
-│   ├── toggle.toml
-│   └── system.toml
-├── config/
-│   ├── hypr/
-│   ├── waybar/
-│   ├── walker/
-│   └── ...
-├── themes/
-│   ├── catppuccin/
-│   └── gruvbox/
-├── templates/
-│   ├── themed/
-│   └── user/
-└── tests/
-    ├── test_cli.py
-    ├── test_features.py
-    ├── test_profile.py
-    ├── test_theme.py
-    ├── test_refresh.py
-    └── test_packages.py
+├── app/
+│   ├── bin/
+│   │   ├── omarchy
+│   │   └── compat/
+│   │       ├── omarchy-theme-set
+│   │       ├── omarchy-capture-screenshot
+│   │       └── ...
+│   ├── src/
+│   │   └── omarchy/
+│   │       ├── __init__.py
+│   │       ├── cli/
+│   │       │   ├── main.py
+│   │       │   ├── commands.py
+│   │       │   ├── help.py
+│   │       │   └── compat.py
+│   │       ├── core/
+│   │       │   ├── paths.py
+│   │       │   ├── process.py
+│   │       │   ├── files.py
+│   │       │   ├── state.py
+│   │       │   ├── config.py
+│   │       │   └── errors.py
+│   │       ├── features/
+│   │       │   ├── loader.py
+│   │       │   ├── model.py
+│   │       │   ├── installer.py
+│   │       │   └── registry.py
+│   │       ├── system/
+│   │       │   ├── pacman.py
+│   │       │   ├── aur.py
+│   │       │   ├── systemd.py
+│   │       │   ├── hyprland.py
+│   │       │   ├── notifications.py
+│   │       │   └── desktop.py
+│   │       ├── domains/
+│   │       │   ├── theme.py
+│   │       │   ├── refresh.py
+│   │       │   ├── menu.py
+│   │       │   ├── launch.py
+│   │       │   ├── update.py
+│   │       │   ├── capture.py
+│   │       │   └── toggles.py
+│   │       └── ui/
+│   │           ├── picker.py
+│   │           └── terminal.py
+│   └── tests/
+│       ├── test_cli.py
+│       ├── test_features.py
+│       ├── test_profile.py
+│       ├── test_theme.py
+│       ├── test_refresh.py
+│       └── test_packages.py
+├── customization/
+│   ├── profile.toml
+│   ├── features/
+│   │   ├── core.toml
+│   │   ├── hyprland.toml
+│   │   ├── waybar.toml
+│   │   ├── theme.toml
+│   │   ├── screenshots.toml
+│   │   ├── webapps.toml
+│   │   └── development.toml
+│   ├── packages/
+│   │   ├── base.toml
+│   │   ├── desktop.toml
+│   │   ├── development.toml
+│   │   └── optional.toml
+│   ├── menus/
+│   │   ├── main.toml
+│   │   ├── capture.toml
+│   │   ├── toggle.toml
+│   │   └── system.toml
+│   ├── config/
+│   │   ├── hypr/
+│   │   ├── waybar/
+│   │   ├── walker/
+│   │   └── ...
+│   ├── themes/
+│   │   ├── catppuccin/
+│   │   └── gruvbox/
+│   ├── templates/
+│   │   ├── themed/
+│   │   └── user/
+│   └── applications/
+└── project/
+    └── docs/
+        ├── architecture.md
+        ├── workplan.md
+        └── rewrite-reference.md
 ```
 
 ## Die wichtigsten Bausteine
 
-### `profile.toml`
+### `customization/profile.toml`
 
 Dies ist die zentrale Datei fuer Forks.
 
@@ -272,9 +279,9 @@ Ein Fork kann dadurch sehr viel anpassen, ohne Python-Code zu beruehren.
 
 ### Feature-Dateien
 
-Jedes Feature bekommt eine eigene Datei unter `features/`.
+Jedes Feature bekommt eine eigene Datei unter `customization/features/`.
 
-Beispiel `features/screenshots.toml`:
+Beispiel `customization/features/screenshots.toml`:
 
 ```toml
 [feature]
@@ -304,7 +311,7 @@ menu_entries = [
 configs = []
 ```
 
-Beispiel `features/waybar.toml`:
+Beispiel `customization/features/waybar.toml`:
 
 ```toml
 [feature]
@@ -358,7 +365,7 @@ Feature is disabled: screenshots
 
 Menues sollten Daten sein, nicht lange `case`-Bloecke.
 
-Beispiel `menus/capture.toml`:
+Beispiel `customization/menus/capture.toml`:
 
 ```toml
 [[entry]]
@@ -461,8 +468,8 @@ Vorteile:
 
 Laedt:
 
-- `profile.toml`
-- alle `features/*.toml`
+- `customization/profile.toml`
+- alle `customization/features/*.toml`
 - User-Overrides
 
 Prueft:
@@ -716,8 +723,8 @@ Diese Trennung hilft Forks, das Projekt gezielt kleiner zu machen.
 
 Wenn ein User `screenshots` aktiviert:
 
-1. `profile.toml` setzt `screenshots = true`
-2. Feature-Loader liest `features/screenshots.toml`
+1. `customization/profile.toml` setzt `screenshots = true`
+2. Feature-Loader liest `customization/features/screenshots.toml`
 3. Installer ergaenzt Screenshot-Packages
 4. CLI zeigt `omarchy capture screenshot`
 5. Menue zeigt Screenshot-Eintrag
@@ -802,11 +809,11 @@ omarchy capture screenshot
 
 Dazu:
 
-- `profile.toml`
-- `features/core.toml`
-- `features/theme.toml`
-- `features/hyprland.toml`
-- `features/screenshots.toml`
+- `customization/profile.toml`
+- `customization/features/core.toml`
+- `customization/features/theme.toml`
+- `customization/features/hyprland.toml`
+- `customization/features/screenshots.toml`
 - einfache Tests
 
 Wenn dieser Meilenstein gut funktioniert, ist die Architektur tragfaehig.

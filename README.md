@@ -19,19 +19,24 @@ scripts.
 
 ## Current Status
 
-This is an initial scaffold. The copied directories `config/`, `themes/`,
-`templates/`, and `applications/` are reference assets from the source fork.
+This is an initial scaffold. Reusable and user-adjustable assets live under
+`customization/`.
 
 Start with:
 
 ```bash
-python -m omarchy.cli.main --help
+app/bin/omarchy --help
 pytest
 ```
 
 ## Documentation
 
-- `docs/architecture.md`: architecture for the new write
-- `docs/workplan.md`: implementation work plan
-- `docs/rewrite-reference.md`: comparison with a gradual Python rewrite
+- `project/docs/architecture.md`: architecture for the new write
+- `project/docs/workplan.md`: implementation work plan
+- `project/docs/rewrite-reference.md`: comparison with a gradual Python rewrite
 
+## Layout
+
+- `app/`: Python application code, tests, and local launcher
+- `customization/`: profile, features, packages, menus, configs, themes, and assets
+- `project/docs/`: architecture notes and implementation plans

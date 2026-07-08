@@ -56,8 +56,10 @@ Ziel: Python-Projekt sauber anlegen.
 
 - `pyproject.toml` erstellen.
 - Python-Version festlegen, empfohlen: Python 3.12 oder neuer.
-- Paketstruktur unter `src/` anlegen.
-- Teststruktur unter `tests/` anlegen.
+- Paketstruktur unter `app/src/` anlegen.
+- Teststruktur unter `app/tests/` anlegen.
+- anpassbare Dateien unter `customization/` anlegen.
+- Projektdokumentation unter `project/docs/` anlegen.
 - `pytest` einrichten.
 - `ruff` einrichten.
 - Ersten leeren CLI-Einstiegspunkt bauen.
@@ -68,19 +70,30 @@ Ziel: Python-Projekt sauber anlegen.
 .
 ├── pyproject.toml
 ├── README.md
-├── profile.toml
-├── bin/
-│   └── omarchy
-├── src/
-│   └── omarchy/
-│       ├── __init__.py
-│       ├── cli/
-│       ├── core/
-│       ├── features/
-│       ├── system/
-│       ├── domains/
-│       └── ui/
-└── tests/
+├── app/
+│   ├── bin/
+│   │   └── omarchy
+│   ├── src/
+│   │   └── omarchy/
+│   │       ├── __init__.py
+│   │       ├── cli/
+│   │       ├── core/
+│   │       ├── features/
+│   │       ├── system/
+│   │       ├── domains/
+│   │       └── ui/
+│   └── tests/
+├── customization/
+│   ├── profile.toml
+│   ├── features/
+│   ├── packages/
+│   ├── menus/
+│   ├── config/
+│   ├── themes/
+│   ├── templates/
+│   └── applications/
+└── project/
+    └── docs/
 ```
 
 ### Ergebnis
@@ -134,15 +147,15 @@ Ziel: Features datengetrieben aktivieren und deaktivieren.
 
 ### Aufgaben
 
-- `profile.toml` definieren.
-- `features/*.toml` Format definieren.
+- `customization/profile.toml` definieren.
+- `customization/features/*.toml` Format definieren.
 - `features.model` bauen.
 - `features.loader` bauen.
 - `features.registry` bauen.
 - Abhaengigkeiten zwischen Features pruefen.
 - deaktivierte Features filtern.
 
-### Beispiel `profile.toml`
+### Beispiel `customization/profile.toml`
 
 ```toml
 [project]
@@ -219,9 +232,9 @@ Ziel: Pakete aus aktivierten Features berechnen.
 
 ### Aufgaben
 
-- `packages/*.toml` definieren.
+- `customization/packages/*.toml` definieren.
 - Packages aus Features sammeln.
-- Package-Overrides aus `profile.toml` unterstuetzen.
+- Package-Overrides aus `customization/profile.toml` unterstuetzen.
 - `system.pacman` bauen.
 - `system.aur` vorbereiten, aber noch klein halten.
 
@@ -282,7 +295,7 @@ Ziel: Themes anwenden und Templates rendern.
 ### Aufgaben
 
 - `domains.theme` bauen.
-- Theme-Liste aus `themes/` lesen.
+- Theme-Liste aus `customization/themes/` lesen.
 - aktuelles Theme speichern.
 - `colors.toml` mit `tomllib` lesen.
 - Template-Rendering bauen.
@@ -411,7 +424,7 @@ Ziel: Menues aus Daten statt aus langen Case-Bloecken bauen.
 ### Aufgaben
 
 - `ui.picker` bauen.
-- `menus/*.toml` Format definieren.
+- `customization/menus/*.toml` Format definieren.
 - Menue-Eintraege nach Feature filtern.
 - Walker-Integration bauen.
 - erste Menues migrieren: main, capture, toggle, system.
@@ -590,9 +603,9 @@ Ziel: Anpassung des Projekts einfach machen.
 
 ### Aufgaben
 
-- `docs/forking.md` schreiben.
-- `docs/features.md` schreiben.
-- `docs/profile.md` schreiben.
+- `project/docs/forking.md` schreiben.
+- `project/docs/features.md` schreiben.
+- `project/docs/profile.md` schreiben.
 - Beispielprofile bereitstellen.
 - minimale und volle Beispielkonfiguration anbieten.
 
@@ -640,7 +653,7 @@ Ziel: erster brauchbarer Release.
 ### Akzeptanzkriterien
 
 - Ein neuer User kann das System installieren oder zumindest konfigurieren.
-- Ein Fork kann Features per `profile.toml` deaktivieren.
+- Ein Fork kann Features per `customization/profile.toml` deaktivieren.
 - zentrale Commands sind dokumentiert.
 - Tests laufen.
 
@@ -682,8 +695,8 @@ Ziel: erster brauchbarer Release.
 
 1. Projektstruktur anlegen.
 2. `omarchy --help` bauen.
-3. `profile.toml` laden.
-4. `features/*.toml` laden.
+3. `customization/profile.toml` laden.
+4. `customization/features/*.toml` laden.
 5. `omarchy feature list` bauen.
 6. `omarchy profile check` bauen.
 7. Package-Liste aus Features berechnen.
