@@ -288,7 +288,6 @@ Ziel: Themes anwenden und Templates rendern.
 - Template-Rendering bauen.
 - RGB-Varianten erzeugen.
 - Theme atomar vorbereiten und aktivieren.
-- Hook `post-theme-set` vorbereiten.
 
 ### Commands
 
@@ -471,7 +470,6 @@ Ziel: Updates nachvollziehbar und modular ausfuehren.
 
 - `domains.update` bauen.
 - Update-Schritte als Pipeline definieren.
-- Hooks `pre-update` und `post-update` einbauen.
 - Pacman- und AUR-Updates trennen.
 - Logs schreiben.
 
@@ -505,7 +503,6 @@ Ziel: aktives Profil installieren.
 - Pakete installieren.
 - Configs installieren.
 - Services aktivieren.
-- Hooks ausfuehren.
 - Installationslog schreiben.
 
 ### Commands

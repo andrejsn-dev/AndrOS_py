@@ -55,7 +55,6 @@ Ein Feature enthaelt:
 - Config-Dateien
 - Commands
 - Menue-Eintraege
-- Hooks
 - Tests
 - optionale User-Einstellungen
 
@@ -176,7 +175,6 @@ bereinigen.
 │       │   ├── files.py
 │       │   ├── state.py
 │       │   ├── config.py
-│       │   ├── hooks.py
 │       │   └── errors.py
 │       ├── features/
 │       │   ├── loader.py
@@ -230,10 +228,6 @@ bereinigen.
 ├── templates/
 │   ├── themed/
 │   └── user/
-├── hooks/
-│   ├── post-install.d/
-│   ├── post-update.d/
-│   └── theme-set.d/
 └── tests/
     ├── test_cli.py
     ├── test_features.py
@@ -485,7 +479,6 @@ Berechnet aus aktivierten Features:
 - benoetigte Pakete
 - benoetigte Configs
 - benoetigte Services
-- benoetigte Hooks
 
 Der Installer sollte keine grossen festen Listen enthalten, sondern aus den
 Feature-Dateien arbeiten.
@@ -537,7 +530,6 @@ Macht:
 4. Pakete installieren
 5. Configs installieren
 6. Services aktivieren
-7. Hooks ausfuehren
 
 ### Laufende Verwaltung
 
@@ -621,7 +613,6 @@ Neben Projektdefaults sollte es User-Overrides geben:
 ~/.config/omarchy/profile.toml
 ~/.config/omarchy/features/*.toml
 ~/.config/omarchy/themes/*
-~/.config/omarchy/hooks/*
 ```
 
 Reihenfolge:
@@ -631,31 +622,6 @@ Reihenfolge:
 3. User-Overrides
 
 So koennen Forks eigene Defaults setzen, ohne User-Anpassungen zu zerstoeren.
-
-## Hooks
-
-Hooks sollten klar benannt und stabil sein:
-
-```text
-pre-install
-post-install
-pre-update
-post-update
-pre-theme-set
-post-theme-set
-post-refresh
-feature-enabled
-feature-disabled
-```
-
-Hooks sollten in Ordnern liegen:
-
-```text
-hooks/post-update.d/10-cleanup
-hooks/post-theme-set.d/20-custom-wallpaper
-```
-
-Der Python-Code fuehrt sie sortiert aus.
 
 ## Was in Python gehoert
 
@@ -873,4 +839,3 @@ Das neue Projekt sollte ein kleines, datengetriebenes Python-System sein, bei de
 Features deklarieren, welche Pakete, Configs, Commands und Menue-Eintraege sie
 mitbringen, und bei dem Forks hauptsaechlich TOML-Dateien statt Programmcode
 aendern muessen.
-
