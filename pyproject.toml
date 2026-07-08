@@ -3,23 +3,23 @@ requires = ["setuptools>=69"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "omarchy-new"
+name = "andros-new"
 version = "0.1.0"
-description = "Feature-driven Python rewrite of an Omarchy-style desktop setup"
+description = "Feature-driven Python rewrite of an AndrOS-style desktop setup"
 readme = "README.md"
 requires-python = ">=3.12"
 license = { file = "LICENSE" }
 dependencies = []
 
 [project.scripts]
-omarchy = "omarchy.cli.main:main"
+andros = "andros.cli.main:main"
 
 [tool.setuptools.packages.find]
-where = ["app/src"]
+where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["app/tests"]
-pythonpath = ["app/src"]
+testpaths = ["tests"]
+pythonpath = ["src"]
 
 [tool.ruff]
 line-length = 88

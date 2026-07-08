@@ -1,42 +1,41 @@
-# Omarchy New
+# AndrOS
 
-Omarchy New is a ground-up, feature-driven rewrite of an Omarchy-style Linux
-desktop setup.
+AndrOS is a feature-driven Linux desktop configuration manager for an Arch Linux
+and Hyprland based workstation.
 
-The project keeps the end-user idea of simple commands such as `omarchy theme
-set`, `omarchy refresh`, and `omarchy feature list`, but it is designed so forks
-can customize behavior mostly through TOML files instead of editing scattered
-scripts.
+The project keeps desktop setup data in TOML files and uses Python for the
+orchestration layer. The goal is a small, inspectable system where defaults,
+features, packages, menus, themes, and generated user config are separated.
 
 ## Goals
 
-- Keep a practical Hyprland desktop workflow.
-- Make features easy to enable, disable, remove, or replace.
-- Keep project defaults, fork defaults, and user overrides separate.
-- Use Python for orchestration and structured data handling.
-- Keep external system tools such as `pacman`, `hyprctl`, `walker`, and
-  `systemctl` as external tools.
+- Provide a practical dark Hyprland desktop profile.
+- Keep feature boundaries explicit and easy to validate.
+- Keep project defaults and user overrides separate.
+- Use structured configuration instead of scattered shell logic.
+- Treat external tools such as `pacman`, `hyprctl`, `systemctl`, and `walker`
+  as dependencies, not as hidden framework code.
 
 ## Current Status
 
-This is an initial scaffold. Reusable and user-adjustable assets live under
-`customization/`.
+This is an early scaffold. Project defaults live under `defaults/`.
 
 Start with:
 
 ```bash
-app/bin/omarchy --help
+bin/andros --help
 pytest
 ```
 
 ## Documentation
 
-- `project/docs/architecture.md`: architecture for the new write
-- `project/docs/workplan.md`: implementation work plan
-- `project/docs/rewrite-reference.md`: comparison with a gradual Python rewrite
+- `docs/architecture.md`: project architecture
+- `docs/workplan.md`: implementation plan
 
 ## Layout
 
-- `app/`: Python application code, tests, and local launcher
-- `customization/`: profile, features, packages, menus, configs, themes, and assets
-- `project/docs/`: architecture notes and implementation plans
+- `bin/`: local launchers
+- `src/`: Python application package
+- `tests/`: Python tests
+- `defaults/`: profile, features, packages, menus, configs, themes, and assets
+- `docs/`: architecture and implementation notes

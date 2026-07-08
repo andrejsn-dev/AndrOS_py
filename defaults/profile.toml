@@ -1,0 +1,31 @@
+[project]
+name = "andros-new"
+display_name = "AndrOS New"
+
+[defaults]
+browser = "chromium"
+terminal = "alacritty"
+editor = "nvim"
+theme = "andros"
+
+[features]
+core = true
+hyprland = true
+terminal = true
+menu = true
+theme = true
+refresh = true
+waybar = true
+notifications = true
+screenshots = true
+audio = true
+network = true
+power = true
+updates = true
+development = true
+webapps = false
+voice = false
+screenrecording = false
+ocr = false
+transcoding = false
+windows_vm = false

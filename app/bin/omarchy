@@ -1,4 +1,0 @@
-#!/bin/bash
-ROOT=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)
-export PYTHONPATH="$ROOT/src${PYTHONPATH:+:$PYTHONPATH}"
-exec python -m omarchy.cli.main "$@"

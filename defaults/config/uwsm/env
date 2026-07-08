@@ -1,0 +1,11 @@
+# Changes require a restart to take effect.
+
+# Ensure AndrOS bins are in the path
+export ANDROS_PATH=$HOME/.local/share/andros
+export PATH=$ANDROS_PATH/bin:$PATH:$HOME/.local/bin
+
+# Set default terminal and editor
+source ~/.config/uwsm/default
+
+# Activate mise if present on the system
+andros-cmd-present mise && eval "$(mise activate bash --shims)"

@@ -1,0 +1,6 @@
+[[entry]]
+id = "screenshot"
+label = "Screenshot"
+command = ["andros", "capture", "screenshot"]
+feature = "screenshots"
+
