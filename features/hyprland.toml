@@ -1,0 +1,21 @@
+[feature]
+id = "hyprland"
+name = "Hyprland"
+packages = [
+  "hyprland",
+  "hypridle",
+  "hyprlock",
+]
+commands = [
+  "hyprland monitors",
+  "hyprland clients",
+]
+configs = [
+  "hypr/hyprland.lua",
+  "hypr/bindings.lua",
+  "hypr/input.lua",
+]
+requires = [
+  "core",
+]
+

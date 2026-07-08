@@ -1,0 +1,9 @@
+[packages]
+desktop = [
+  "hyprland",
+  "waybar",
+  "walker",
+  "alacritty",
+  "chromium",
+]
+

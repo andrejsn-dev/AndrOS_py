@@ -1,0 +1,6 @@
+[[entry]]
+id = "screenshot"
+label = "Screenshot"
+command = ["omarchy", "capture", "screenshot"]
+feature = "screenshots"
+

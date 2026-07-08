@@ -1,0 +1,18 @@
+[[entry]]
+id = "capture"
+label = "Capture"
+command = ["omarchy", "menu", "capture"]
+feature = "screenshots"
+
+[[entry]]
+id = "toggle"
+label = "Toggle"
+command = ["omarchy", "menu", "toggle"]
+feature = "core"
+
+[[entry]]
+id = "system"
+label = "System"
+command = ["omarchy", "menu", "system"]
+feature = "core"
+

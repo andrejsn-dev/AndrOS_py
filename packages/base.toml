@@ -1,0 +1,7 @@
+[packages]
+base = [
+  "base-devel",
+  "git",
+  "curl",
+]
+

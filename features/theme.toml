@@ -1,0 +1,15 @@
+[feature]
+id = "theme"
+name = "Theme"
+packages = []
+commands = [
+  "theme list",
+  "theme current",
+  "theme set",
+  "theme refresh",
+]
+configs = []
+requires = [
+  "core",
+]
+

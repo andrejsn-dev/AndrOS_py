@@ -1,0 +1,15 @@
+[feature]
+id = "refresh"
+name = "Config Refresh"
+packages = []
+commands = [
+  "config list",
+  "config refresh",
+  "config refresh-feature",
+  "refresh",
+]
+configs = []
+requires = [
+  "core",
+]
+

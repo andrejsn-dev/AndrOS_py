@@ -1,0 +1,19 @@
+[feature]
+id = "waybar"
+name = "Waybar"
+packages = [
+  "waybar",
+]
+commands = [
+  "toggle waybar",
+  "restart waybar",
+  "refresh waybar",
+]
+configs = [
+  "waybar/config.jsonc",
+  "waybar/style.css",
+]
+requires = [
+  "hyprland",
+]
+

@@ -1,0 +1,17 @@
+[feature]
+id = "core"
+name = "Core"
+packages = [
+  "git",
+  "curl",
+  "jq",
+]
+commands = [
+  "commands",
+  "doctor",
+  "profile check",
+  "feature list",
+]
+configs = []
+requires = []
+

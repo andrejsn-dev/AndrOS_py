@@ -1,0 +1,25 @@
+from __future__ import annotations
+
+import os
+from pathlib import Path
+
+
+def project_root() -> Path:
+  return Path(os.environ.get("OMARCHY_PROJECT", Path.cwd())).resolve()
+
+
+def profile_path() -> Path:
+  return project_root() / "profile.toml"
+
+
+def config_dir() -> Path:
+  return Path.home() / ".config" / "omarchy"
+
+
+def state_dir() -> Path:
+  return Path.home() / ".local" / "state" / "omarchy"
+
+
+def cache_dir() -> Path:
+  return Path.home() / ".cache" / "omarchy"
+
